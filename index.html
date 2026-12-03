@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearningBrains EnglishAcademy | Live Online Spoken English Classes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --whatsapp: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: #fff; font-weight: 800; font-size: 18px;
+      display: grid; place-items: center;
+    }
+    .brand-text h1 { font-size: 17px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .brand-text span { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 11px; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-whatsapp:hover { background: #15803d; }
+    .btn-meet { background: #0f766e; color: #fff; }
+    .btn-meet:hover { background: #115e59; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+      background: radial-gradient(circle at top right, #dbeafe 0%, #f8fafc 55%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 28px; align-items: center;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #dbeafe; color: var(--primary-dark);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h2 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.18; margin-bottom: 14px; }
+    .hero h2 span { color: var(--primary); }
+    .hero p { font-size: 15.5px; color: var(--muted); margin-bottom: 22px; max-width: 580px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .trust-row div { display: flex; align-items: center; gap: 6px; }
+
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .hero-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .slot-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f1f5f9; padding: 10px 12px; border-radius: 11px; margin-top: 10px;
+      font-size: 13px;
+    }
+    .slot-pill strong { color: var(--text); }
+    .slot-pill span { color: var(--primary); font-weight: 700; }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 28px; }
+    .section-head h2 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .section-head p { font-size: 14.5px; color: var(--muted); }
+
+    /* Courses Grid */
+    .courses-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;
+    }
+    .course-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; transition: 0.2s;
+    }
+    .course-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .course-card.popular { border-color: var(--primary); background: linear-gradient(to bottom, #eff6ff 0%, #ffffff 35%); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 6px; background: #e0e7ff; color: var(--primary-dark);
+      margin-bottom: 10px; width: fit-content;
+    }
+    .course-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .price-row { display: flex; align-items: baseline; gap: 5px; margin: 10px 0; }
+    .price { font-size: 26px; font-weight: 800; color: var(--primary); }
+    .per { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .course-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+    .course-meta {
+      background: #f8fafc; border-radius: 10px; padding: 10px; font-size: 12.5px;
+      color: var(--text); margin-bottom: 14px; border: 1px solid var(--border);
+    }
+    .course-meta div { margin-bottom: 4px; }
+    .course-meta div:last-child { margin-bottom: 0; }
+
+    /* Registration & Meet Split */
+    .reg-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 13px; font-weight: 700; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); font-family: inherit; font-size: 14px;
+      background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    /* Success Slip */
+    .slip {
+      display: none; margin-top: 18px; background: #ecfdf5; border: 1.5px solid #6ee7b7;
+      border-radius: 14px; padding: 18px;
+    }
+    .slip h4 { color: #065f46; font-size: 16px; margin-bottom: 6px; }
+    .slip p { font-size: 13.5px; color: #064e3b; margin-bottom: 12px; }
+    .slip-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Meet Box */
+    .meet-box {
+      background: linear-gradient(145deg, #0f172a, #1e293b); color: #fff;
+      border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .meet-box h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .meet-box p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 16px; }
+    .meet-link-display {
+      background: rgba(255,255,255,0.1); padding: 10px 12px; border-radius: 10px;
+      font-size: 13px; word-break: break-all; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.15);
+    }
+    .qr-card {
+      margin-top: 18px; background: #fff; color: var(--text); border-radius: 14px;
+      padding: 14px; display: flex; align-items: center; gap: 14px;
+    }
+    .qr-card img { width: 88px; height: 88px; border-radius: 8px; border: 1px solid var(--border); }
+
+    /* Admin Drawer / Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      z-index: 100; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      background: #fff; width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+      border-radius: 20px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .admin-section { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .admin-section h4 { font-size: 15px; font-weight: 800; margin-bottom: 10px; color: var(--primary-dark); }
+    .admin-course-row {
+      display: grid; grid-template-columns: 1.3fr 0.7fr 1.2fr auto; gap: 8px;
+      margin-bottom: 8px; align-items: center;
+    }
+    .student-item {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 13px;
+    }
+
+    footer {
+      background: #0f172a; color: #94a3b8; text-align: center;
+      padding: 24px 16px; font-size: 13px; margin-top: 30px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .reg-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .admin-course-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-icon">LB</div>
+        <div class="brand-text">
+          <h1 id="navAcademyName">LearningBrains EnglishAcademy</h1>
+          <span>Live Spoken English &amp; Confidence Classes</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#courses">Courses &amp; Fees</a>
+        <a href="#register">Book Demo / Join</a>
+        <a href="#classroom">Google Meet Class</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" onclick="shareAcademy()">📤 Share Link</button>
+        <button class="btn btn-primary btn-sm" onclick="openAdminModal()">🔐 Teacher Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">🎯 FREE 45-Min Sunday Demo Class Open</div>
+        <h2>Speak Fluent English with <span>Real-World Confidence</span></h2>
+        <p id="heroBio">
+          Live interactive Spoken English, Reading &amp; Public Speaking classes on Google Meet. Taught by a US Staffing Professional who communicates daily with international clients — focused on practical speaking, not boring textbook grammar.
+        </p>
+        <div class="hero-cta">
+          <a href="#register" class="btn btn-primary">✍️ Book Free Demo / Register</a>
+          <a href="#courses" class="btn btn-outline">📚 View Monthly Plans</a>
+        </div>
+        <div class="trust-row">
+          <div>✅ Small Batches (Max 8 Students)</div>
+          <div>✅ Live Google Meet Classes</div>
+          <div>✅ Kids, Students &amp; Beginners</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>🕒 Available Live Class Timings</h3>
+        <p style="font-size:13px; color:var(--muted);">Choose a convenient afternoon or weekend batch:</p>
+        <div class="slot-pill">
+          <strong>Afternoon Kids Batch (Mon–Fri)</strong>
+          <span>2:30 PM – 3:30 PM</span>
+        </div>
+        <div class="slot-pill">
+          <strong>Afternoon Youth / Spoken (Mon–Fri)</strong>
+          <span>1:00 PM – 2:00 PM</span>
+        </div>
+        <div class="slot-pill">
+          <strong>Weekend Confidence Club (Sat–Sun)</strong>
+          <span>11:00 AM &amp; 3:00 PM</span>
+        </div>
+        <div class="slot-pill">
+          <strong>FREE Sunday Demo Session</strong>
+          <span>Sunday 11:00 AM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section id="courses">
+    <div class="container">
+      <div class="section-head">
+        <h2>Course Plans &amp; Monthly Fees</h2>
+        <p>Affordable monthly tuition plans with live speaking practice, vocabulary games, and personal feedback.</p>
+      </div>
+      <div class="courses-grid" id="coursesContainer"></div>
+    </div>
+  </section>
+
+  <!-- Registration & Live Google Meet Classroom -->
+  <section id="register" style="background:#f1f5f9;">
+    <div class="container reg-grid">
+      <!-- Registration Form -->
+      <div class="panel">
+        <h2 style="font-size:22px; font-weight:800; margin-bottom:4px;">Student / Parent Registration</h2>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">
+          Fill details below to book your <strong>Free Sunday Demo</strong> or enroll in a monthly batch.
+        </p>
+
+        <form id="regForm" onsubmit="handleRegister(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Student Name *</label>
+              <input type="text" id="stuName" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label>Class / Category *</label>
+              <select id="stuCategory" required>
+                <option value="Class 2 - 5 (Junior)">Class 2 – 5 (Junior)</option>
+                <option value="Class 6 - 8 (Middle)">Class 6 – 8 (Middle)</option>
+                <option value="Class 9 - 12 (Senior)">Class 9 – 12 (Senior)</option>
+                <option value="College / Job Seeker">College / Job Seeker</option>
+                <option value="Beginner / Homemaker">Beginner / Homemaker</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number *</label>
+              <input type="tel" id="stuPhone" placeholder="10-digit WhatsApp number" required />
+            </div>
+            <div class="form-group">
+              <label>Preferred Time Slot *</label>
+              <select id="stuSlot" required>
+                <option value="Free Sunday Demo (11:00 AM)">Free Sunday Demo (11:00 AM)</option>
+                <option value="Mon-Fri 1:00 PM - 2:00 PM">Mon–Fri (1:00 PM – 2:00 PM)</option>
+                <option value="Mon-Fri 2:30 PM - 3:30 PM">Mon–Fri (2:30 PM – 3:30 PM)</option>
+                <option value="Sat-Sun Weekend Batch">Sat–Sun Weekend Batch</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Select Course Plan *</label>
+              <select id="stuCourse" required></select>
+            </div>
+            <div class="form-group full">
+              <label>Goal / Message (Optional)</label>
+              <input type="text" id="stuNote" placeholder="e.g. Wants to improve stage confidence & English speaking" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px; padding:13px;">
+            ✅ Complete Registration
+          </button>
+        </form>
+
+        <!-- Confirmation Slip -->
+        <div class="slip" id="regSlip">
+          <h4>🎉 Registration Confirmed! (<span id="slipId"></span>)</h4>
+          <p id="slipSummary"></p>
+          <div class="slip-actions">
+            <a id="slipWhatsappBtn" href="#" target="_blank" class="btn btn-whatsapp btn-sm">
+              📲 Send Registration on WhatsApp
+            </a>
+            <a id="slipMeetBtn" href="#" target="_blank" class="btn btn-meet btn-sm">
+              🎥 Open Google Meet Link
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Meet Classroom & Fee Payment -->
+      <div id="classroom">
+        <div class="meet-box">
+          <div class="badge" style="background:rgba(255,255,255,0.15); color:#fff;">🎥 Live Online Classroom</div>
+          <h3>Join Class via Google Meet</h3>
+          <p>Registered students can join their scheduled live class or Sunday Demo directly using the link below:</p>
+          <div class="meet-link-display" id="meetUrlText">https://meet.google.com/abc-defg-hij</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a id="joinMeetBtn" href="https://meet.google.com" target="_blank" class="btn btn-meet">
+              🚀 Join Google Meet Now
+            </a>
+            <button class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" onclick="copyMeetLink()">
+              📋 Copy Link
+            </button>
+          </div>
+
+          <div class="qr-card">
+            <img id="upiQrImg" src="" alt="UPI QR Code" />
+            <div>
+              <div style="font-size:12px; font-weight:800; color:var(--primary); text-transform:uppercase;">Monthly Fee UPI Payment</div>
+              <div style="font-size:14px; font-weight:700; margin:2px 0;" id="upiIdDisplay">learningbrains@upi</div>
+              <div style="font-size:12px; color:var(--muted);">Scan with GPay / PhonePe / Paytm after Demo Class &amp; share screenshot on WhatsApp.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong style="color:#fff;" id="footerAcademyName">LearningBrains EnglishAcademy</strong> — Live Online Spoken English &amp; Communication Classes<br/>
+      <span style="font-size:12px;">Classes conducted live via Google Meet • Afternoon &amp; Weekend Batches</span>
+    </div>
+  </footer>
+
+  <!-- Teacher Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🔐 Teacher Admin Panel — LearningBrains</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeAdminModal()">✕ Close</button>
+      </div>
+
+      <!-- Academy Settings -->
+      <div class="admin-section">
+        <h4>1. Academy, WhatsApp &amp; Google Meet Settings</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Academy Name</label>
+            <input type="text" id="cfgName" />
+          </div>
+          <div class="form-group">
+            <label>Teacher WhatsApp Number (with 91)</label>
+            <input type="text" id="cfgWhatsapp" placeholder="e.g. 919876543210" />
+          </div>
+          <div class="form-group">
+            <label>Google Meet Class Link</label>
+            <input type="url" id="cfgMeet" placeholder="https://meet.google.com/xxx-yyyy-zzz" />
+          </div>
+          <div class="form-group">
+            <label>UPI ID (for Fee QR Code)</label>
+            <input type="text" id="cfgUpi" placeholder="yourname@upi" />
+          </div>
+          <div class="form-group full">
+            <label>Intro / Bio Text</label>
+            <textarea id="cfgBio" rows="2"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="saveSettings()">💾 Save Academy Settings</button>
+      </div>
+
+      <!-- Edit Courses & Rates -->
+      <div class="admin-section">
+        <h4>2. Edit Course Rates &amp; Timings</h4>
+        <div id="adminCoursesList"></div>
+        <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="saveCourses()">💾 Save Course Rates</button>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+          <strong style="font-size:13px;">+ Add New Course Plan:</strong>
+          <div class="admin-course-row" style="margin-top:6px;">
+            <input type="text" id="newCourseTitle" placeholder="Course Title" />
+            <input type="number" id="newCoursePrice" placeholder="Fee (₹)" />
+            <input type="text" id="newCourseTime" placeholder="Timing (e.g. Sat-Sun 4 PM)" />
+            <button class="btn btn-whatsapp btn-sm" onclick="addNewCourse()">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registered Students List -->
+      <div>
+        <h4>3. Registered Students (<span id="stuCount">0</span>)</h4>
+        <div id="adminStudentsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DATA = {
+      settings: {
+        name: "LearningBrains EnglishAcademy",
+        whatsapp: "919876543210",
+        meetLink: "https://meet.google.com/new",
+        upi: "learningbrains@upi",
+        bio: "Live interactive Spoken English, Reading & Public Speaking classes on Google Meet. Taught by a US Staffing Professional who communicates daily with international clients — focused on practical speaking, not boring textbook grammar."
+      },
+      courses: [
+        {
+          id: "demo",
+          tag: "Free Trial",
+          title: "Free 45-Min Sunday Demo Class",
+          price: 0,
+          period: "One-Time Trial",
+          timing: "Sunday 11:00 AM – 11:45 AM",
+          desc: "Experience our live speaking games, pronunciation tips & confidence activities before joining.",
+          popular: false
+        },
+        {
+          id: "kids",
+          tag: "Most Popular",
+          title: "Kids Spoken English & Reading (Class 2–7)",
+          price: 699,
+          period: "/ month",
+          timing: "Mon–Fri (2:30 PM – 3:30 PM)",
+          desc: "Daily English speaking practice, story reading, vocabulary building & school confidence.",
+          popular: true
+        },
+        {
+          id: "weekend",
+          tag: "Weekend Batch",
+          title: "Confidence & Public Speaking Club (Class 6–12)",
+          price: 799,
+          period: "/ month",
+          timing: "Sat & Sun (3:00 PM – 4:30 PM)",
+          desc: "Debates, stage speaking, grammar correction & fluent conversation practice on weekends.",
+          popular: false
+        },
+        {
+          id: "career",
+          tag: "Career & Youth",
+          title: "Job & Interview Spoken English",
+          price: 1499,
+          period: "/ month",
+          timing: "Mon–Fri (1:00 PM – 2:00 PM)",
+          desc: "Fluent office communication, interview answers, self-introduction & accent clarity.",
+          popular: false
+        }
+      ],
+      students: [
+        {
+          id: "LB-101",
+          name: "Aarav Verma",
+          category: "Class 6 - 8 (Middle)",
+          phone: "9876500011",
+          slot: "Mon-Fri 2:30 PM - 3:30 PM",
+          course: "Kids Spoken English & Reading (Class 2–7) - ₹699",
+          note: "Demo completed"
+        }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem("lb_academy_v1")) || DEFAULT_DATA;
+
+    function persist() {
+      localStorage.setItem("lb_academy_v1", JSON.stringify(state));
+      renderAll();
+    }
+
+    function renderAll() {
+      const s = state.settings;
+      document.getElementById("navAcademyName").textContent = s.name;
+      document.getElementById("footerAcademyName").textContent = s.name;
+      document.getElementById("heroBio").textContent = s.bio;
+      document.getElementById("meetUrlText").textContent = s.meetLink;
+      document.getElementById("joinMeetBtn").href = s.meetLink;
+      document.getElementById("upiIdDisplay").textContent = s.upi;
+
+      const upiUri = `upi://pay?pa=${encodeURIComponent(s.upi)}&pn=${encodeURIComponent(s.name)}&cu=INR`;
+      document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
+
+      // Render Courses
+      const container = document.getElementById("coursesContainer");
+      const select = document.getElementById("stuCourse");
+      container.innerHTML = "";
+      select.innerHTML = "";
+
+      state.courses.forEach(c => {
+        const priceLabel = c.price === 0 ? "FREE" : `₹${c.price}`;
+        container.innerHTML += `
+          <div class="course-card ${c.popular ? 'popular' : ''}">
+            <div>
+              <span class="tag">${c.tag || 'Live Batch'}</span>
+              <h3>${c.title}</h3>
+              <div class="price-row">
+                <span class="price">${priceLabel}</span>
+                <span class="per">${c.period || '/ month'}</span>
+              </div>
+              <p class="course-desc">${c.desc}</p>
+            </div>
+            <div>
+              <div class="course-meta">
+                <div>🕒 <strong>Timing:</strong> ${c.timing}</div>
+                <div>🎥 <strong>Mode:</strong> Live on Google Meet</div>
+              </div>
+              <button class="btn ${c.popular ? 'btn-primary' : 'btn-outline'}" style="width:100%;" onclick="selectCourseForReg('${c.id}')">
+                ${c.price === 0 ? 'Book Free Demo →' : 'Enroll Now →'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        const opt = document.createElement("option");
+        opt.value = `${c.title} (${priceLabel})`;
+        opt.dataset.id = c.id;
+        opt.textContent = `${c.title} — ${priceLabel}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function selectCourseForReg(courseId) {
+      const select = document.getElementById("stuCourse");
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].dataset.id === courseId) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById("register").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const student = {
+        id: "LB-" + (101 + state.students.length),
+        name: document.getElementById("stuName").value.trim(),
+        category: document.getElementById("stuCategory").value,
+        phone: document.getElementById("stuPhone").value.trim(),
+        slot: document.getElementById("stuSlot").value,
+        course: document.getElementById("stuCourse").value,
+        note: document.getElementById("stuNote").value.trim()
+      };
+
+      state.students.unshift(student);
+      persist();
+
+      const msg = `Hello ${state.settings.name}!%0A*New Class Registration*%0A• ID: ${student.id}%0A• Name: ${student.name}%0A• Class: ${student.category}%0A• Course: ${student.course}%0A• Slot: ${student.slot}%0A• Phone: ${student.phone}`;
+      const waUrl = `https://wa.me/${state.settings.whatsapp.replace(/\D/g, '')}?text=${msg}`;
+
+      document.getElementById("slipId").textContent = student.id;
+      document.getElementById("slipSummary").textContent =
+        `${student.name} (${student.category}) registered for ${student.course} in ${student.slot}. Click below to confirm on WhatsApp!`;
+      document.getElementById("slipWhatsappBtn").href = waUrl;
+      document.getElementById("slipMeetBtn").href = state.settings.meetLink;
+      document.getElementById("regSlip").style.display = "block";
+      document.getElementById("regForm").reset();
+    }
+
+    function copyMeetLink() {
+      navigator.clipboard.writeText(state.settings.meetLink);
+      alert("Google Meet link copied: " + state.settings.meetLink);
+    }
+
+    function shareAcademy() {
+      const shareText = `Join *${state.settings.name}* — Live Online Spoken English & Confidence Classes on Google Meet! Book your FREE Sunday Demo Class now: ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: state.settings.name, text: shareText, url: window.location.href });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+      }
+    }
+
+    // Admin Panel Functions
+    function openAdminModal() {
+      const pin = prompt("Enter Teacher Admin PIN (Default: 1234):");
+      if (pin !== "1234") {
+        if (pin !== null) alert("Incorrect PIN!");
+        return;
+      }
+      populateAdmin();
+      document.getElementById("adminModal").style.display = "flex";
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").style.display = "none";
+    }
+
+    function populateAdmin() {
+      const s = state.settings;
+      document.getElementById("cfgName").value = s.name;
+      document.getElementById("cfgWhatsapp").value = s.whatsapp;
+      document.getElementById("cfgMeet").value = s.meetLink;
+      document.getElementById("cfgUpi").value = s.upi;
+      document.getElementById("cfgBio").value = s.bio;
+
+      const list = document.getElementById("adminCoursesList");
+      list.innerHTML = "";
+      state.courses.forEach((c, idx) => {
+        list.innerHTML += `
+          <div class="admin-course-row">
+            <input type="text" id="cTitle_${idx}" value="${c.title}" />
+            <input type="number" id="cPrice_${idx}" value="${c.price}" />
+            <input type="text" id="cTime_${idx}" value="${c.timing}" />
+            <button class="btn btn-outline btn-sm" onclick="deleteCourse(${idx})">🗑️</button>
+          </div>
+        `;
+      });
+
+      document.getElementById("stuCount").textContent = state.students.length;
+      const stuList = document.getElementById("adminStudentsList");
+      stuList.innerHTML = state.students.length ? "" : "<p style='font-size:13px; color:var(--muted);'>No registrations yet.</p>";
+      state.students.forEach(st => {
+        const invite = `Hi ${st.name}, welcome to ${s.name}! Join your Google Meet class here: ${s.meetLink}`;
+        stuList.innerHTML += `
+          <div class="student-item">
+            <div>
+              <strong>${st.name}</strong> (${st.category}) — <span style="color:var(--primary); font-weight:700;">${st.course}</span><br/>
+              <span style="color:var(--muted);">📞 ${st.phone} | 🕒 ${st.slot}</span>
+            </div>
+            <a href="https://wa.me/91${st.phone.replace(/\D/g,'')}?text=${encodeURIComponent(invite)}" target="_blank" class="btn btn-whatsapp btn-sm">
+              Send Meet Link
+            </a>
+          </div>
+        `;
+      });
+    }
+
+    function saveSettings() {
+      state.settings.name = document.getElementById("cfgName").value.trim() || "LearningBrains EnglishAcademy";
+      state.settings.whatsapp = document.getElementById("cfgWhatsapp").value.trim();
+      state.settings.meetLink = document.getElementById("cfgMeet").value.trim();
+      state.settings.upi = document.getElementById("cfgUpi").value.trim();
+      state.settings.bio = document.getElementById("cfgBio").value.trim();
+      persist();
+      alert("Academy settings saved!");
+    }
+
+    function saveCourses() {
+      state.courses.forEach((c, idx) => {
+        c.title = document.getElementById(`cTitle_${idx}`).value.trim();
+        c.price = Number(document.getElementById(`cPrice_${idx}`).value) || 0;
+        c.timing = document.getElementById(`cTime_${idx}`).value.trim();
+      });
+      persist();
+      alert("Course rates & timings updated!");
+    }
+
+    function addNewCourse() {
+      const title = document.getElementById("newCourseTitle").value.trim();
+      const price = Number(document.getElementById("newCoursePrice").value) || 0;
+      const timing = document.getElementById("newCourseTime").value.trim() || "Weekend Batch";
+      if (!title) return alert("Enter course title first.");
+      state.courses.push({
+        id: "c_" + Date.now(),
+        tag: "New Batch",
+        title,
+        price,
+        period: "/ month",
+        timing,
+        desc: "Live interactive Spoken English batch on Google Meet.",
+        popular: false
+      });
+      persist();
+      populateAdmin();
+    }
+
+    function deleteCourse(idx) {
+      if (state.courses.length <= 1) return alert("Keep at least 1 course.");
+      state.courses.splice(idx, 1);
+      persist();
+      populateAdmin();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
