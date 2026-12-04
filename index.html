@@ -617,7 +617,7 @@
 
       const msg = `Hello ${state.settings.name}!%0A*New Class Registration*%0A• ID: ${student.id}%0A• Name: ${student.name}%0A• Class: ${student.category}%0A• Course: ${student.course}%0A• Slot: ${student.slot}%0A• Phone: ${student.phone}`;
       const waUrl = `https://wa.me/${state.settings.whatsapp.replace(/\D/g, '')}?text=${msg}`;
-
+      window.open(waUrl, '_blank');
       document.getElementById("slipId").textContent = student.id;
       document.getElementById("slipSummary").textContent =
         `${student.name} (${student.category}) registered for ${student.course} in ${student.slot}. Click below to confirm on WhatsApp!`;
